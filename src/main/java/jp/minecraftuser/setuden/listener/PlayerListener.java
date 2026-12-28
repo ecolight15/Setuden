@@ -15,11 +15,15 @@
 package jp.minecraftuser.setuden.listener;
 
 import java.io.File;
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Properties;
 import jp.minecraftuser.ecoframework.PluginFrame;
 import jp.minecraftuser.ecoframework.ListenerFrame;
 import static jp.minecraftuser.ecoframework.Utl.sendPluginMessage;
 import jp.minecraftuser.setuden.Setuden;
 import jp.minecraftuser.setuden.timer.LoginDBTimer;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -45,8 +49,28 @@ public class PlayerListener extends ListenerFrame {
         super(plg_, name_);
 
         //プレイヤーデータファイルの数を取得
-        prev_visitor = new File(plg.getServer().getWorld(conf.getString("level-name")).getWorldFolder().getPath()+"/playerdata").listFiles((File dir, String name) -> name.endsWith(".dat")).length;
+        Properties properties = new Properties();
+        try (FileInputStream input = new FileInputStream("server.properties")) {
+            properties.load(input);
+        } catch (IOException e) {
+            throw new IllegalStateException("server.propertiesを読み込めません", e);
+        }
 
+        String worldName = properties.getProperty("level-name");
+        if (worldName == null || worldName.trim().isEmpty()) {
+            throw new IllegalStateException("server.propertiesのlevel-nameが設定されていません");
+        }
+        World world = plg.getServer().getWorld(worldName);
+        if (world == null) {
+            throw new IllegalStateException("server.propertiesのワールドがロードされていません: " + worldName);
+        }
+        File playerData = new File(world.getWorldFolder(), "playerdata");
+        File[] playerFiles = playerData.listFiles((File dir, String name) -> name.endsWith(".dat"));
+        if (playerFiles == null) {
+            throw new IllegalStateException("プレイヤーデータを読み込めません: " + playerData);
+        }
+        prev_visitor = playerFiles.length;
+        log.info("プレイヤーデータファイル数: " + prev_visitor);
     }
 
     @EventHandler(priority=EventPriority.LOWEST)

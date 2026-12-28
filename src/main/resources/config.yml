@@ -3,7 +3,6 @@ end_world_prefix: end
 crystal_guard_world_prefix: end
 sever-open-interval: 40
 setuden-scheduler: false
-level-name: world
 guard-frost:
   - world
   - world_nether

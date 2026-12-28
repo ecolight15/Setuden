@@ -71,7 +71,6 @@ public class Setuden extends PluginFrame {
         conf.registerSectionString("test");
         conf.registerInt("sever-open-interval");
         conf.registerBoolean("setuden-scheduler");
-        conf.registerString("level-name");
         registerPluginConfig(conf);
 
         // 節電パーミッションコンフィグ
