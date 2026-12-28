@@ -200,9 +200,6 @@ sever-open-interval: 40
 # スケジューラー機能の有効/無効
 setuden-scheduler: false
 
-# メインワールド名
-level-name: world
-
 # フロストガード対象ワールド
 guard-frost:
   - world
@@ -215,6 +212,8 @@ test:
     bbb: str2
     ccc: str3
 ```
+
+新規プレイヤー数の初期値は、サーバーの作業ディレクトリにある `server.properties` の `level-name` で指定されたワールドの `playerdata` 内の `.dat` ファイル数から取得します。Setudenの `config.yml` にワールド名を設定する必要はありません。指定されたワールドがロードされていない場合や、設定・プレイヤーデータを読み込めない場合はプラグインの起動に失敗します。
 
 ### permissions.yml
 
