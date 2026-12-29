@@ -115,7 +115,9 @@ entrance:
   pitch: 0.0
 ```
 
-BungeeCordを使わないサーバーでは `mode` を `local` にしてください。`local` では、プロキシから届くワープ(座標へのテレポート)を受け付けません。\n\nBungeeCordのネットワーク内のサーバーで `/ent` だけを `local` にする場合は、`entrance.accept-proxy-warp: true` にすると、他のサーバーからのワープを引き続き受け付けます。BungeeCordを使わないサーバーでは `true` にしないでください。改造クライアントが直接送ったメッセージでテレポートできてしまいます。`bungee` のままだと、ワープ用のチャンネルへ改造クライアントが直接送ったメッセージも受け付けます。
+BungeeCordを使わないサーバーでは `mode` を `local` にしてください。`local` では、プロキシから届くワープ(座標へのテレポート)を受け付けません。
+
+BungeeCordのネットワーク内のサーバーで `/ent` だけを `local` にする場合は、`entrance.accept-proxy-warp: true` にすると、他のサーバーからのワープを引き続き受け付けます。BungeeCordを使わないサーバーでは `true` にしないでください。改造クライアントが直接送ったメッセージでテレポートできてしまいます。`bungee` のままだと、ワープ用のチャンネルへ改造クライアントが直接送ったメッセージも受け付けます。
 
 - **権限**: `setuden.setentrance`
 
@@ -221,7 +223,6 @@ sever-open-interval: 40
 # スケジューラー機能の有効/無効
 setuden-scheduler: false
 
-# フロストガード対象ワールド
 # エントランス(/ent)の設定。詳細は「エントランス機能」を参照
 entrance:
   mode: bungee
@@ -232,6 +233,7 @@ entrance:
   z: 2.0
   yaw: 0.0
   pitch: 0.0
+# フロストガード対象ワールド
 guard-frost:
   - world
   - world_nether  

@@ -76,7 +76,7 @@ public class EntCommand extends CommandFrame {
             return;
         }
 
-        // /setuden reload後の値を使うため、毎回読み直す
+        // /setuden reload後の値を使うため、保持せず毎回取得する
         FileConfiguration config = ecaConf.getConf();
         String worldName = config.getString("entrance.world");
         World world = plg.getServer().getWorld(worldName);
