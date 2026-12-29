@@ -3,6 +3,18 @@ end_world_prefix: end
 crystal_guard_world_prefix: end
 sever-open-interval: 40
 setuden-scheduler: false
+entrance:
+  # bungee: BungeeSuiteのワープを使う / local: このサーバー内でテレポートする
+  mode: bungee
+  # 以下はlocalのときだけ使う
+  # true: localでもプロキシからのワープを受け付ける(BungeeCord配下のサーバー向け)
+  accept-proxy-warp: false
+  world: world
+  x: -57.0
+  y: 65.0
+  z: 2.0
+  yaw: 0.0
+  pitch: 0.0
 guard-frost:
   - world
   - world_nether

@@ -2,6 +2,7 @@ package jp.minecraftuser.setuden.listener;
 
 
 import jp.minecraftuser.setuden.Setuden;
+import jp.minecraftuser.setuden.config.SetudenConfig;
 import jp.minecraftuser.setuden.managers.WarpManager;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -21,6 +22,10 @@ public class WarpMessageListener implements PluginMessageListener {
      */
     @Override
     public void onPluginMessageReceived(String channel, Player player, byte[] message) {
+        // プロキシがないサーバーではクライアントが直接送れるため、受け付けるかを設定で決める
+        if (!((SetudenConfig) Setuden.instance.getDefaultConfig()).acceptsProxyWarp()) {
+            return;
+        }
         DataInputStream in = new DataInputStream(new ByteArrayInputStream(message));
         String task = null;
         try {
