@@ -3,13 +3,14 @@ package jp.minecraftuser.setuden.command;
 
 import jp.minecraftuser.ecoframework.CommandFrame;
 import jp.minecraftuser.ecoframework.PluginFrame;
+import static jp.minecraftuser.ecoframework.Utl.sendPluginMessage;
 import jp.minecraftuser.setuden.config.SetudenConfig;
 import jp.minecraftuser.setuden.managers.WarpManager;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 
 /**
- * リロードコマンドクラス
+ * エントランス設定コマンドクラス
  *
  * @author ecolight
  */
@@ -46,14 +47,17 @@ public class SetEntCommand extends CommandFrame {
      */
     @Override
     public boolean worker(CommandSender sender, String[] args) {
-        // ワールド指定でイベント中なら該当ワールド以外は有効とする
-        Player player = (Player) sender;
-
-        if (player != null) {
-            WarpManager.sendSetWarp(player, "entrance", player.getLocation(), false, true);
+        if (!(sender instanceof Player)) {
+            sendPluginMessage(plg, sender, "プレイヤー以外は使用できません");
             return true;
-
-
+        }
+        Player player = (Player) sender;
+        if (!ecaConf.isLocalEntrance()) {
+            WarpManager.sendSetWarp(player, "entrance", player.getLocation(), false, true);
+        } else if (ecaConf.saveLocalEntrance(player.getLocation())) {
+            sendPluginMessage(plg, player, "エントランスを現在地に設定しました");
+        } else {
+            sendPluginMessage(plg, player, "エントランスを保存できませんでした。サーバーログを確認してください");
         }
         return true;
     }

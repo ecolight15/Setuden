@@ -91,12 +91,31 @@ Setudenは節電鯖専用に開発されたSpigotプラグインで、以下の�
 ### エントランス機能
 
 #### `/ent` / `/entrance`
-エントランス機能を使用します。
+エントランスへ移動します。動作は `config.yml` の `entrance.mode` で決まります。
+
+- `bungee`(既定): BungeeSuiteの `entrance` ワープへ移動します。
+- `local`: BungeeCordを使わず、このサーバー内で `entrance` の座標へテレポートします。指定のワールドにいるときは使用できません。`entrance.world` のワールドが見つからない(名前の誤りや未ロード)場合は、先頭ワールドのスポーンへ移動します。
 
 - **権限**: `setuden.entrance`
 
 #### `/setent` / `/setentrance`
-エントランスを設定します。
+現在地をエントランスに設定します。`bungee` ではBungeeSuiteのワープを登録し、`local` では `config.yml` の `entrance` に保存します。
+
+`local` の `/setent` は `config.yml` の `entrance` の座標だけを書き換えます。ファイルを直接編集した内容を動作に反映するには `/setuden reload` を実行してください。
+
+```yaml
+entrance:
+  mode: local   # bungee または local
+  accept-proxy-warp: false
+  world: world
+  x: -57.0
+  y: 65.0
+  z: 2.0
+  yaw: 0.0
+  pitch: 0.0
+```
+
+BungeeCordを使わないサーバーでは `mode` を `local` にしてください。`local` では、プロキシから届くワープ(座標へのテレポート)を受け付けません。\n\nBungeeCordのネットワーク内のサーバーで `/ent` だけを `local` にする場合は、`entrance.accept-proxy-warp: true` にすると、他のサーバーからのワープを引き続き受け付けます。BungeeCordを使わないサーバーでは `true` にしないでください。改造クライアントが直接送ったメッセージでテレポートできてしまいます。`bungee` のままだと、ワープ用のチャンネルへ改造クライアントが直接送ったメッセージも受け付けます。
 
 - **権限**: `setuden.setentrance`
 
@@ -184,6 +203,8 @@ BungeeCordと連携したワープ機能を提供します。
 
 ### config.yml
 
+`config.yml` を直接編集した後は、`/setuden reload` を実行してください。`setuden-scheduler: true` のサーバーでは、reloadも再起動もしないまま資源ワールドの再生成(土曜20:01)が実行されると、読み込み済みの内容で `config.yml` が保存され、手で編集した内容が元に戻ります。
+
 ```yaml
 # 最新リソース番号
 newestresource: 1
@@ -201,6 +222,16 @@ sever-open-interval: 40
 setuden-scheduler: false
 
 # フロストガード対象ワールド
+# エントランス(/ent)の設定。詳細は「エントランス機能」を参照
+entrance:
+  mode: bungee
+  accept-proxy-warp: false
+  world: world
+  x: -57.0
+  y: 65.0
+  z: 2.0
+  yaw: 0.0
+  pitch: 0.0
 guard-frost:
   - world
   - world_nether  
