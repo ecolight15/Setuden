@@ -64,7 +64,8 @@ public class PlayerListener extends ListenerFrame {
         if (world == null) {
             throw new IllegalStateException("server.propertiesのワールドがロードされていません: " + worldName);
         }
-        File playerData = new File(world.getWorldFolder(), "playerdata");
+        File worldDirectory = new File(plg.getServer().getWorldContainer(), worldName);
+        File playerData = new File(worldDirectory, "players/data");
         File[] playerFiles = playerData.listFiles((File dir, String name) -> name.endsWith(".dat"));
         if (playerFiles == null) {
             throw new IllegalStateException("プレイヤーデータを読み込めません: " + playerData);
