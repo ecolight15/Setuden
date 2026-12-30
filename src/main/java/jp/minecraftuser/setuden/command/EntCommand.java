@@ -84,9 +84,6 @@ public class EntCommand extends CommandFrame {
         if (world == null) {
             plg.getLogger().warning("entrance.worldのワールドが見つからないため先頭ワールドのスポーンへ移動します: " + worldName);
             destination = plg.getServer().getWorlds().get(0).getSpawnLocation();
-        } else if (world.equals(player.getWorld())) {
-            sendPluginMessage(plg, player, "エントランスではこのコマンドは使用できません");
-            return;
         } else {
             destination = new Location(world,
                     config.getDouble("entrance.x"),
